@@ -1,5 +1,10 @@
+# Dependabot Configuration
+# Weekly updates on Monday 06:00 UTC
+# Target branch: preview (per branch model: test → preview → main)
+
 version: 2
 updates:
+  # Composer (PHP)
   - package-ecosystem: "composer"
     directory: "/"
     schedule:
@@ -7,13 +12,23 @@ updates:
       day: "monday"
       time: "06:00"
       timezone: "UTC"
-    open-pull-requests-limit: 10
-    commit-message:
-      prefix: "build(deps)"
+    target-branch: "preview"
     labels:
       - "dependencies"
       - "composer"
+    commit-message:
+      prefix: "build(deps)"
+      prefix-development: "build(deps-dev)"
+    open-pull-requests-limit: 10
+    allow:
+      - dependency-type: "direct"
+      - dependency-type: "indirect"
+    ignore:
+      - dependency-name: "*"
+        update-type: "version-update:semver-major"
+    # Security updates are handled separately by GitHub
 
+  # npm (JavaScript/TypeScript)
   - package-ecosystem: "npm"
     directory: "/"
     schedule:
@@ -21,13 +36,22 @@ updates:
       day: "monday"
       time: "06:00"
       timezone: "UTC"
-    open-pull-requests-limit: 5
-    commit-message:
-      prefix: "build(deps-dev)"
+    target-branch: "preview"
     labels:
       - "dependencies"
       - "npm"
+    commit-message:
+      prefix: "build(deps)"
+      prefix-development: "build(deps-dev)"
+    open-pull-requests-limit: 10
+    allow:
+      - dependency-type: "direct"
+      - dependency-type: "indirect"
+    ignore:
+      - dependency-name: "*"
+        update-type: "version-update:semver-major"
 
+  # Docker
   - package-ecosystem: "docker"
     directory: "/"
     schedule:
@@ -35,13 +59,18 @@ updates:
       day: "monday"
       time: "06:00"
       timezone: "UTC"
-    open-pull-requests-limit: 5
-    commit-message:
-      prefix: "build(deps)"
+    target-branch: "preview"
     labels:
       - "dependencies"
       - "docker"
+    commit-message:
+      prefix: "build(deps)"
+    open-pull-requests-limit: 5
+    allow:
+      - dependency-type: "direct"
+      - dependency-type: "indirect"
 
+  # GitHub Actions
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
@@ -49,9 +78,16 @@ updates:
       day: "monday"
       time: "06:00"
       timezone: "UTC"
-    open-pull-requests-limit: 5
-    commit-message:
-      prefix: "ci(deps)"
+    target-branch: "preview"
     labels:
       - "dependencies"
       - "github-actions"
+    commit-message:
+      prefix: "ci(deps)"
+    open-pull-requests-limit: 5
+    allow:
+      - dependency-type: "direct"
+      - dependency-type: "indirect"
+    ignore:
+      - dependency-name: "*"
+        update-type: "version-update:semver-major"
