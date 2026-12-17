@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "laravel-file-upload"
+abstract: "A Laravel file upload application with Vite frontend and Docker-first development with community standards"
+type: software
+authors:
+  - family-names: "Aghayev"
+    given-names: "Rasim"
+repository-code: "https://github.com/RasimAghayev/laravel-file-upload"
+license: MIT
+version: "0.1.0"
+date-released: "2026-12-15"
+keywords: []
