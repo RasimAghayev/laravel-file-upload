@@ -65,7 +65,7 @@ make verify
 - [ ] No AI attribution in commits, PR title, or description
 - [ ] `make verify` passes locally
 - [ ] No secrets or sensitive data in changes
-- [ ] Branch named `phase-<n>/<topic>` cut from `test`
+- [ ] Branch named `<type>/<issue>-<slug>` cut from `test`
 - [ ] Target branch is `test`
 
 ## Additional Notes
